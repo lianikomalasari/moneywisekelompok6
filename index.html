@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f70">
+  <title>MoneyWise | Kelola Keuanganmu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <section class="auth-art">
+      <div class="brand"><span class="brand-icon">▣</span> MoneyWise</div>
+      <div class="art-illustration">
+        <div class="coin coin-one">Rp</div><div class="coin coin-two">+</div>
+        <div class="wallet"><span>▤</span><i></i></div>
+        <div class="chart-mini"><b></b><b></b><b></b><b></b></div>
+      </div>
+      <h1>Kelola Keuanganmu,<br><em>Capai Mimpimu!</em></h1>
+      <p>Mulai kebiasaan finansial yang lebih bijak bersama MoneyWise.</p>
+      <div class="art-dots">✦　 ·　 ✧　 ·　 ✦</div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-mobile-brand">▣ MoneyWise</div>
+      <div id="loginForm">
+        <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
+        <h2>Masuk ke akunmu</h2>
+        <p class="muted">Pantau dan atur keuanganmu dengan mudah.</p>
+        <label>Email atau Username</label>
+        <input id="loginEmail" type="text" placeholder="Masukkan email atau username" value="lily@email.com">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Masukkan password" value="moneywise">
+        <button class="primary full" onclick="login()">Login</button>
+        <p class="switch-auth">Belum punya akun? <a onclick="showRegister()">Daftar di sini</a></p>
+        <p class="demo-hint">Demo: isi apa saja atau gunakan akun contoh di atas.</p>
+      </div>
+      <div id="registerForm" class="hidden">
+        <p class="eyebrow">MULAI BERSAMA MONEYWISE</p>
+        <h2>Buat akun baru</h2>
+        <p class="muted">Isi data berikut untuk membuat akun demo.</p>
+        <label>Nama Lengkap</label><input id="regName" placeholder="Nama lengkap">
+        <label>Email</label><input id="regEmail" type="email" placeholder="nama@email.com">
+        <label>Password</label><input id="regPassword" type="password" placeholder="Buat password">
+        <button class="primary full" onclick="register()">Daftar</button>
+        <p class="switch-auth">Sudah punya akun? <a onclick="showLogin()">Login</a></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-icon">▣</span> MoneyWise</div>
+      <div class="nav-label">MENU UTAMA</div>
+      <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">⌂ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="transactions" onclick="navigate('transactions')">⇄ <span>Transaksi</span></button>
+      <button class="nav-item" data-page="budget" onclick="navigate('budget')">▤ <span>Anggaran</span></button>
+      <button class="nav-item" data-page="reports" onclick="navigate('reports')">▥ <span>Laporan</span></button>
+      <button class="nav-item" data-page="notifications" onclick="navigate('notifications')">♧ <span>Notifikasi</span><b class="nav-dot"></b></button>
+      <button class="nav-item" data-page="settings" onclick="navigate('settings')">⚙ <span>Pengaturan</span></button>
+      <div class="sidebar-bottom"><div class="side-tip">✦ <b>Tips keuangan</b><p>Catat pengeluaran kecil agar anggaran tetap terpantau.</p></div><button class="nav-item logout" onclick="logout()">↪ <span>Keluar</span></button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div><span class="top-kicker">FINANCIAL COMPANION</span><strong id="topTitle">Dashboard</strong></div>
+        <div class="top-actions"><button class="icon-btn" onclick="navigate('notifications')" aria-label="Notifikasi">♧<i></i></button><div class="avatar" id="avatarInitial">L</div></div>
+      </header>
+      <div class="content">
+        <section id="page-dashboard" class="page">
+          <div class="welcome-row"><div><p class="eyebrow">SELAMAT DATANG 👋</p><h1>Halo, <span id="userName">Lily</span>!</h1><p class="muted">Semangat mengatur keuangan hari ini.</p></div><div class="date-chip" id="todayDate"></div></div>
+          <div class="stats-grid">
+            <article class="stat-card balance"><div class="stat-icon">▣</div><span>Saldo Saat Ini</span><strong id="balanceValue">Rp 2.000.000</strong><small>Keuangan yang kamu miliki</small></article>
+            <article class="stat-card"><div class="stat-icon green">↑</div><span>Total Pemasukan</span><strong id="incomeValue">Rp 1.500.000</strong><small class="positive">Bulan ini</small></article>
+            <article class="stat-card"><div class="stat-icon blue">↓</div><span>Total Pengeluaran</span><strong id="expenseValue">Rp 800.000</strong><small>Bulan ini</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel summary-panel"><div class="panel-heading"><div><h3>Ringkasan Bulan Ini</h3><p class="muted">Pengeluaran terhadap anggaran</p></div><button class="text-btn" onclick="navigate('reports')">Lihat detail →</button></div><div class="budget-line"><div><span id="budgetProgress"></span></div><b id="budgetPercent">40%</b></div><div class="mini-bars" aria-label="Grafik ringkasan"><i style="height:42%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:67%"></i><i style="height:94%"></i><i style="height:54%"></i><i style="height:72%"></i></div></article>
+            <article class="panel daily-panel"><div class="panel-heading"><div><h3>Batas Aman Harian</h3><p class="muted">Safe Daily Spend</p></div><span class="round-icon">⌁</span></div><strong class="daily-amount" id="dailyLimit">Rp 50.000</strong><p class="muted">Perkiraan batas belanja per hari berdasarkan anggaran bulanan.</p></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h3>Aktivitas Terbaru</h3><p class="muted">Transaksi terakhir yang dicatat</p></div><button class="text-btn" onclick="navigate('transactions')">Lihat semua →</button></div><div id="recentTransactions" class="transaction-list"></div></article>
+        </section>
+
+        <section id="page-transactions" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">CATAT SETIAP AKTIVITAS</p><h1>Transaksi</h1><p class="muted">Kelola pemasukan dan pengeluaranmu.</p></div><button class="primary" onclick="openTransactionModal()">＋ Tambah Transaksi</button></div>
+          <div class="filter-row"><button class="filter active" onclick="filterTransactions('all',this)">Semua</button><button class="filter" onclick="filterTransactions('income',this)">Pemasukan</button><button class="filter" onclick="filterTransactions('expense',this)">Pengeluaran</button></div>
+          <article class="panel"><div id="allTransactions" class="transaction-list"></div></article>
+        </section>
+
+        <section id="page-budget" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">RENCANAKAN KEUANGAN</p><h1>Pengaturan Anggaran</h1><p class="muted">Atur batas dana agar pengeluaran lebih terarah.</p></div></div>
+          <article class="panel budget-overview"><div><span class="muted">Total Anggaran Bulanan</span><h2 id="budgetTotal">Rp 2.000.000</h2><p class="muted">Terpakai <b id="budgetUsed">Rp 800.000</b></p></div><div class="donut"><span id="donutText">40%<small>Terpakai</small></span></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Alokasi Anggaran</h3><p class="muted">Pilih skema atau atur persentase sendiri.</p></div></div>
+            <div class="preset-row"><button class="preset active" onclick="setPreset(50,30,20,this)">50 / 30 / 20</button><button class="preset" onclick="setPreset(60,20,20,this)">60 / 20 / 20</button><button class="preset" onclick="setPreset(40,30,30,this)">40 / 30 / 30</button></div>
+            <div class="allocation-grid"><label>Kebutuhan (%)<input id="needPct" type="number" min="0" max="100" value="50"></label><label>Keinginan (%)<input id="wantPct" type="number" min="0" max="100" value="30"></label><label>Tabungan (%)<input id="savePct" type="number" min="0" max="100" value="20"></label></div>
+            <p id="allocationError" class="error hidden">Total alokasi harus tepat 100%.</p>
+            <label class="standalone-label">Nominal anggaran bulanan (Rp)</label><input id="monthlyBudget" type="number" value="2000000" min="1">
+            <button class="primary" onclick="saveBudget()">Simpan Anggaran</button>
+          </article>
+          <div id="categoryBudgets" class="category-list"></div>
+        </section>
+
+        <section id="page-reports" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">PAHAMI POLA KEUANGAN</p><h1>Laporan Keuangan</h1><p class="muted">Ringkasan pemasukan dan pengeluaranmu.</p></div><select id="reportPeriod" onchange="renderReports()"><option>Bulan ini</option><option>Semua data</option></select></div>
+          <div class="stats-grid"><article class="stat-card"><span>Total Pemasukan</span><strong id="reportIncome">Rp 0</strong></article><article class="stat-card"><span>Total Pengeluaran</span><strong id="reportExpense">Rp 0</strong></article><article class="stat-card"><span>Selisih</span><strong id="reportDifference">Rp 0</strong></article></div>
+          <article class="panel"><h3>Komposisi Pengeluaran</h3><p class="muted">Berdasarkan kategori transaksi yang dicatat.</p><div id="reportCategories" class="report-categories"></div></article>
+          <article class="panel"><h3>Tren Pengeluaran</h3><div class="report-chart"><div class="chart-y"><span>Rp 500k</span><span>Rp 300k</span><span>Rp 100k</span><span>Rp 0</span></div><div class="chart-area"><div class="chart-columns"><i style="height:36%"></i><i style="height:58%"></i><i style="height:43%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:82%"></i><i style="height:63%"></i></div></div></div><div class="chart-x"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div></article>
+        </section>
+
+        <section id="page-notifications" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">TETAP TERINFORMASI</p><h1>Notifikasi</h1><p class="muted">Pengingat dan aktivitas penting akunmu.</p></div><button class="text-btn" onclick="clearNotifications()">Tandai semua dibaca</button></div>
+          <div id="notificationList" class="notification-list"></div>
+        </section>
+
+        <section id="page-settings" class="page hidden">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENSI AKUN</p><h1>Pengaturan</h1><p class="muted">Kelola informasi profil dan aplikasi.</p></div></div>
+          <div class="settings-grid"><article class="panel settings-menu"><button class="setting-tab active">◉　Profil Akun</button><button class="setting-tab">▣　Keamanan</button><button class="setting-tab">♧　Notifikasi</button><button class="setting-tab">⚙　Preferensi Aplikasi</button><button class="setting-tab">ⓘ　Tentang Aplikasi</button></article><article class="panel"><h3>Informasi Profil</h3><div class="profile-avatar" id="profileInitial">L</div><label>Nama Lengkap</label><input id="profileName" value="Lily"><label>Email</label><input id="profileEmail" value="lily@email.com"><button class="primary" onclick="saveProfile()">Simpan Perubahan</button></article></div>
+        </section>
+      </div>
+      <footer>© 2026 MoneyWise · Prototype Kelompok 6</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="transactionModal">
+    <div class="modal">
+      <div class="modal-head"><div><p class="eyebrow">CATAT KEUANGAN</p><h2>Tambah Transaksi</h2></div><button class="close-btn" onclick="closeTransactionModal()">×</button></div>
+      <div class="type-switch"><button id="incomeTab" class="active" onclick="setTransactionType('income')">↑ Pemasukan</button><button id="expenseTab" onclick="setTransactionType('expense')">↓ Pengeluaran</button></div>
+      <label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" placeholder="Masukkan jumlah">
+      <label>Kategori</label><select id="txCategory"><option>Makan & Minum</option><option>Transportasi</option><option>Kebutuhan Kuliah</option><option>Skincare & Pribadi</option><option>Hiburan</option><option>Tabungan</option><option>Lainnya</option></select>
+      <label>Tanggal</label><input id="txDate" type="date">
+      <label>Catatan (opsional)</label><input id="txNote" placeholder="Tambahkan catatan...">
+      <p id="txError" class="error hidden">Nominal harus lebih dari 0.</p>
+      <div class="modal-actions"><button class="secondary" onclick="closeTransactionModal()">Batal</button><button class="primary" onclick="saveTransaction()">Simpan Transaksi</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
